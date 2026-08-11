@@ -1,6 +1,6 @@
 # Entra Guest Disable From CSV
 
-Dette repoet inneholder et produksjonsrettet PowerShell-script som bruker Microsoft Graph PowerShell SDK til å deaktivere gjestebrukere basert på CSV, og legge dem i en datostemplet sikkerhetsgruppe i Entra ID.
+Dette repoet inneholder et PowerShell-script som bruker Microsoft Graph PowerShell SDK til å deaktivere gjestebrukere basert på CSV, og legge dem i en datostemplet sikkerhetsgruppe i Entra ID.
 
 ## Innhold
 
