@@ -1,67 +1,73 @@
 # Entra Guest Disable From CSV
 
-Dette repoet inneholder et PowerShell-script som bruker Microsoft Graph PowerShell SDK til å deaktivere gjestebrukere basert på CSV, og legge dem i en datostemplet sikkerhetsgruppe i Entra ID.
+This repository contains a production-ready PowerShell script that uses the Microsoft Graph PowerShell SDK to disable guest users from a CSV file and add them to a date-stamped security group in Microsoft Entra ID.
 
-## Innhold
+## Contents
 
 - Disable-EntraGuestUsersFromCsv.ps1
 - examples/sample-input-andeby.csv
 - examples/sample-report-andeby.csv
 
-## Hva scriptet gjør
+## What The Script Does
 
-- Leser brukere fra CSV-kolonnen UserPrincipalName
-- Oppretter eller gjenbruker gruppen Auto-Gjest-Disabled-DDMMYYYY
-- Verifiserer at brukeren er Guest
-- Deaktiverer konto når AccountEnabled er True
-- Legger bruker i gruppen (også når bruker allerede er deaktivert)
-- Fortsetter videre ved feil per bruker
-- Eksporterer rapport med full status per bruker
+- Reads users from the CSV column UserPrincipalName
+- Creates or reuses the group Auto-Gjest-Disabled-DDMMYYYY
+- Verifies that each user is a Guest
+- Disables the account when AccountEnabled is True
+- Adds the user to the group (also when already disabled)
+- Continues processing even if one user fails
+- Exports a detailed result report per user
 
-## Krav
+## Requirements
 
 - PowerShell 7+
 - Microsoft Graph PowerShell SDK
-- Tilstrekkelige Graph-rettigheter
+- Sufficient Microsoft Graph permissions
 
-Installer modul ved behov:
+Install the module if needed:
 
+```powershell
 Install-Module Microsoft.Graph -Scope CurrentUser
+```
 
-## Nødvendige Graph scopes
+## Required Graph Scopes
 
 - User.ReadWrite.All
 - Group.ReadWrite.All
 - GroupMember.ReadWrite.All
 
-## CSV-format
+## CSV Format
 
-CSV må inneholde kolonnen:
+The CSV file must include this column:
 
 UserPrincipalName
 
-Se eksempel:
+See sample file:
 
 - examples/sample-input-andeby.csv
 
-## Anbefalt driftsrutine
+## Recommended Operational Routine
 
-1. Kjør først med WhatIf
-2. Verifiser resultat i konsoll
-3. Kjør uten WhatIf for faktisk endring
-4. Kontroller rapportfil og arkiver for revisjon
+1. Run with WhatIf first.
+2. Verify expected actions in console output.
+3. Run without WhatIf to apply changes.
+4. Review and archive the report for audit purposes.
 
-## Eksempler
+## Examples
 
-WhatIf-test:
+WhatIf dry run:
 
+```powershell
 .\Disable-EntraGuestUsersFromCsv.ps1 -CsvPath ".\examples\sample-input-andeby.csv" -ReportPath ".\reports\DisableGuestReport.csv" -WhatIf
+```
 
-Produksjonskjøring:
+Production run:
 
+```powershell
 .\Disable-EntraGuestUsersFromCsv.ps1 -CsvPath ".\examples\sample-input-andeby.csv" -ReportPath ".\reports\DisableGuestReport.csv"
+```
 
-## Rapportfelter
+## Report Fields
 
 - UserPrincipalName
 - DisplayName
@@ -73,12 +79,12 @@ Produksjonskjøring:
 - Result
 - ErrorMessage
 
-## Sikkerhet
+## Security
 
-- Scriptet bruker moderne Graph-cmdlets (ingen AzureAD/MSOnline)
-- WhatIf er støttet for trygg validering
-- Feilhåndtering er implementert med try/catch slik at én feil ikke stopper hele kjøringen
+- The script uses modern Graph cmdlets (no AzureAD/MSOnline modules)
+- WhatIf is supported for safe validation before execution
+- Error handling is implemented with try/catch so one failure does not stop the full run
 
-## Ansvarsfraskrivelse
+## Disclaimer
 
-Eksempeldata i examples er fiktive Andeby-data for test/dokumentasjon.
+The sample data in examples is fictional Andeby data for testing and documentation.
